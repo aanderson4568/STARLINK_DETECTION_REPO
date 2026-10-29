@@ -16,6 +16,8 @@ import matplotlib.pyplot as plt
 from matplotlib.widgets import Slider
 from scipy import signal
 
+import hackrf_cal
+
 RX_FILE = "out/lte_rx.cf32"
 START_S = 1.5             # where the slider starts (s) -- LTE switches on at ~1 s
 LENGTH_MS = 20.0          # how much to show at once. 20 ms = 2 LTE frames
@@ -28,23 +30,19 @@ fs, fc = meta["sample_rate_hz"], meta["center_frequency_hz"]
 total_s = len(x) / fs
 n_show = int(LENGTH_MS / 1000 * fs)
 
-# Real power (dBm) needs the HackRF calibration from calibrate_hackrf.py, made at the same
-# frequency and gains as this recording. Then: dBm = 10*log10(power as a fraction of full
+# Real power (dBm) needs a HackRF calibration made at the same frequency and gains as this
+# recording (hackrf_cal.py finds it). Then: dBm = 10*log10(power as a fraction of full
 # scale) + offset. Plotted per 15 kHz (one LTE subcarrier), the same bandwidth as RSRP.
 SUBCARRIER_HZ = 15e3
-cal_path = Path(RX_FILE).parent / "hackrf_cal.json"
-cal = json.loads(cal_path.read_text()) if cal_path.exists() else None
-gains = lambda d: (bool(d.get("hackrf_amp", False)), int(d.get("hackrf_lna", 24)) // 8 * 8,
-                   int(d.get("hackrf_vga", 20)) // 2 * 2)
-if cal and abs(cal["rx_freq_hz"] - fc) < 1e6 and gains(cal) == gains(meta):
-    OFFSET_DB = cal["offset_db"] + 10 * np.log10(SUBCARRIER_HZ)
+cal, why = hackrf_cal.find(meta, Path(RX_FILE).parent)
+if cal:
+    OFFSET_DB = cal["offset_db"] + 10 * np.log10(SUBCARRIER_HZ)    # spectrogram is per Hz
     UNIT = "dBm per 15 kHz"
     print("Calibrated: showing real power in dBm (calibration from %s)" % cal["made"])
 else:
-    OFFSET_DB = 0.0
-    UNIT = "dB, relative -- not calibrated"
-    print("No calibration for this frequency/gain -- showing relative dB. Run calibrate_hackrf.py "
-          "with the same settings as lte_send.py to get dBm.")
+    OFFSET_DB = 10 * np.log10(SUBCARRIER_HZ)
+    UNIT = "dBFS per 15 kHz -- not calibrated"
+    print("Not calibrated (%s) -- showing dBFS." % why)
 
 
 def window(start_s):
@@ -70,14 +68,15 @@ fig.subplots_adjust(bottom=0.14, hspace=0.35)
 img = ax1.imshow(power_db, origin="lower", aspect="auto", cmap="viridis", vmin=vmin, vmax=vmax,
                  extent=(t[0], t[-1], f[0], f[-1]))
 ax1.set_xlabel("time (ms)")
-ax1.set_ylabel("frequency (MHz from %.0f MHz)" % (fc / 1e6))
+ax1.set_ylabel("frequency (MHz from %.1f MHz)" % (fc / 1e6))
 ax1.set_title("Waterfall: color = power (%s)" % UNIT)
+fig.colorbar(img, ax=ax1, fraction=0.03, pad=0.01).set_label(UNIT)
 
 # Average the power itself, then convert to dB (averaging dB values reads noise ~2.5 dB low).
 mean_db = lambda p_db: 10 * np.log10(np.mean(10 ** (p_db / 10), axis=1))
 (line,) = ax2.plot(f, mean_db(power_db))
 ax2.set_ylim(vmin - 5, vmax + 5)
-ax2.set_xlabel("frequency (MHz from %.0f MHz)" % (fc / 1e6))
+ax2.set_xlabel("frequency (MHz from %.1f MHz)" % (fc / 1e6))
 ax2.set_ylabel("power (%s)" % UNIT)
 ax2.set_title("Spectrum: average strength at each frequency (window shown above)")
 ax2.grid(True)

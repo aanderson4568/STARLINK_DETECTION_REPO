@@ -28,7 +28,7 @@ import source
 PLUTO_URI = "auto"               # "auto" finds the Pluto's USB address (it changes on replug);
                                   # or set one by hand, e.g. "usb:5.4.5" or "ip:192.168.2.3"
 FREQ_HZ = 1900e6                 # frequency both radios use
-PLUTO_ATTEN_DB = -50.0          # Pluto TX power. 0 = max power, more negative = less
+PLUTO_TX_DBM = -56.0             # Pluto average output power (dBm at its TX port)
 HACKRF_GAIN_DB = 30.0            # HackRF RX gain. Raise if "nothing" even when transmitting;
                                   # lower if you get 100% clipping
 CAPTURE_MS = 7000.0              # total length of the ONE continuous recording, in milliseconds
@@ -46,6 +46,8 @@ def main():
     pluto_uri = source.resolve_pluto_uri(PLUTO_URI)
     print("Pluto: %s" % pluto_uri)
     tone_path = source.make_tone_file(OUT_DIR / "tone", freq_offset_hz=TONE_OFFSET_HZ, center_freq_hz=FREQ_HZ)
+    atten_db = source.pluto_atten_for(PLUTO_TX_DBM, FREQ_HZ, tone_path)
+    print("Pluto TX %.1f dBm (attenuation %g dB)" % (PLUTO_TX_DBM, atten_db))
 
     print("=" * 60)
     print("STEP 1: starting a %.1fs recording (quiet at first, tone switches on partway through)"
@@ -54,7 +56,7 @@ def main():
     capture = source.start_capture_hackrf(OUT_DIR / "capture", FREQ_HZ, HACKRF_GAIN_DB, CAPTURE_MS)
 
     print("STEP 2: locking the Pluto onto %.3f MHz (kept off-air) while staying quiet" % (FREQ_HZ / 1e6))
-    source.configure_pluto_tx(pluto_uri, FREQ_HZ, atten_db=PLUTO_ATTEN_DB)
+    source.configure_pluto_tx(pluto_uri, FREQ_HZ, atten_db=atten_db)
     # The saved recording's t=0 starts AFTER start_capture_hackrf()'s discarded lead-in
     # (see source.LEAD_IN_MS), so wait that much extra real time to land the on-switch
     # at QUIET_MS in the saved file, not QUIET_MS from this function call.

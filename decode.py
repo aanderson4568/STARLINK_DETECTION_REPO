@@ -26,6 +26,8 @@ from pathlib import Path
 
 import numpy as np
 
+import hackrf_cal
+
 FILE = "out/lte_rx.cf32"
 START_S = 1.5             # where to start reading a long recording (LTE switches on at ~1 s)
 N_FRAMES = 4              # how many 10 ms frames to analyse
@@ -959,27 +961,23 @@ def main():
     rsrp_db = 10 * np.log10(np.mean(np.concatenate(crs)) / N_SC)
     noise_db = 10 * np.log10(np.mean([s_["nv"] for s_ in subframes]) / N_SC)   # per 15 kHz
     print("\nSIGNAL LEVEL (per 15 kHz subcarrier)")
-    cal_path = path.parent / "hackrf_cal.json"
-    cal = json.loads(cal_path.read_text()) if cal_path.exists() else None
-    # Gains (RF amp, LNA, VGA). Older files without them used amp off, LNA 24, VGA 20.
-    gains = lambda d: (bool(d.get("hackrf_amp", False)), int(d.get("hackrf_lna", 24)) // 8 * 8,
-                       int(d.get("hackrf_vga", 20)) // 2 * 2)
-    if "pluto_atten_db" in meta:
-        print("  settings            Pluto TX attenuation %g dB, HackRF amp %s / LNA %d / VGA %d"
-              % ((-meta["pluto_atten_db"],) + (("on" if gains(meta)[0] else "off"),) + gains(meta)[1:]))
-    freq_ok = cal and abs(cal["rx_freq_hz"] - meta.get("center_frequency_hz", cal["rx_freq_hz"])) < 1e6
-    if freq_ok and gains(cal) == gains(meta):
+    cal, why = hackrf_cal.find(meta, path.parent)
+    gains = hackrf_cal.gains
+    hackrf = "HackRF amp %s / LNA %d / VGA %d" % ((("on" if gains(meta)[0] else "off"),) + gains(meta)[1:])
+    if "pluto_tx_dbm" in meta:
+        print("  settings            Pluto TX %.1f dBm (attenuation %g dB), %s"
+              % (meta["pluto_tx_dbm"], -meta["pluto_atten_db"], hackrf))
+    elif "pluto_atten_db" in meta:   # older recordings, made before the Pluto dBm calibration
+        print("  settings            Pluto TX attenuation %g dB, %s" % (-meta["pluto_atten_db"], hackrf))
+    if cal:
         off = cal["offset_db"]
         print("  RSRP                %.1f dBm   (Starlink D2C phones: median about -121 dBm)" % (rsrp_db + off))
         print("  noise               %.1f dBm   -> receiver noise figure about %.0f dB"
               % (noise_db + off, noise_db + off + 174 - 10 * np.log10(15e3)))
         print("  SNR                 %.1f dB" % (rsrp_db - noise_db))
-        print("  (calibration from %s)" % cal["made"])
+        print("  (calibration from %s, %s)" % (cal["made"], cal.get("reference", "signal generator")))
     else:
-        why = "no calibration yet" if not cal else ("calibrated at a different frequency" if not freq_ok
-                                                    else "calibrated with different HackRF gains")
-        print("  RSRP                %.1f dB full scale (%s -- run calibrate_hackrf.py with the same settings)"
-              % (rsrp_db, why))
+        print("  RSRP                %.1f dBFS -- not calibrated: %s" % (rsrp_db, why))
         print("  SNR                 %.1f dB" % (rsrp_db - noise_db))
 
 

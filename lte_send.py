@@ -18,8 +18,8 @@ RX_FILE = Path(__file__).parent / "out" / "lte_rx"              # recording is s
 PLUTO_URI = "auto"             # finds the USB address; or "ip:192.168.2.3" if only the network one shows up.
                                # "auto" finds the USB address instead.
 FREQ_HZ = 1992.5e6        # Starlink D2C channel centre -- CABLE ONLY (licensed band). Antennas: use 915e6.
-PLUTO_ATTEN_DB = -60.0    # Pluto TX power (0 = max, -89.75 = min). Stepping down toward Starlink level.
-                          # With a cable go back to -30 (lower = less power).
+PLUTO_TX_DBM = -76.0      # Pluto average output power (dBm at its TX port). Stepping down toward
+                          # Starlink level. Range for this waveform at 1992.5 MHz: about -106 to -16.
 HACKRF_AMP = True         # HackRF gains. Normal (strong signal, antennas ~1-2 ft): False / 24 / 20.
 HACKRF_LNA = 40           # Weak signals (Starlink-level): True / 40 / 30 -- 17 dB better noise figure,
 HACKRF_VGA = 30           # but a strong signal will clip. Amp on: keep input below about -5 dBm.
@@ -28,8 +28,10 @@ PLUTO_FIRST = True        # True: start the Pluto before recording (no quiet par
 QUIET_MS = 1000.0         # quiet at the start of the recording (only when PLUTO_FIRST = False)
 RECORD_MS = 4000.0        # total recording length
 
+PLUTO_ATTEN_DB = source.pluto_atten_for(PLUTO_TX_DBM, FREQ_HZ, LTE_FILE)
 pluto_uri = source.resolve_pluto_uri(PLUTO_URI)
 print("Pluto:", pluto_uri)
+print("Pluto TX %.1f dBm (attenuation %g dB)" % (PLUTO_TX_DBM, PLUTO_ATTEN_DB))
 
 if PLUTO_FIRST:
     # Set up the Pluto and start it looping BEFORE the HackRF records: while the HackRF
@@ -55,7 +57,7 @@ finally:
     source.stop_pluto_tx(tx)       # always switch the Pluto off, even if saving fails
 # Note the settings in the recording's .json, so decode.py can match the calibration.
 meta = json.loads(rx_path.with_suffix(".json").read_text())
-meta.update(pluto_atten_db=PLUTO_ATTEN_DB, hackrf_amp=HACKRF_AMP, hackrf_lna=HACKRF_LNA, hackrf_vga=HACKRF_VGA)
+meta.update(pluto_tx_dbm=PLUTO_TX_DBM, pluto_atten_db=PLUTO_ATTEN_DB, hackrf_amp=HACKRF_AMP, hackrf_lna=HACKRF_LNA, hackrf_vga=HACKRF_VGA)
 rx_path.with_suffix(".json").write_text(json.dumps(meta, indent=2))
 print("Done. Saved", rx_path)
 

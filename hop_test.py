@@ -31,9 +31,9 @@ PLUTO_URI = "auto"               # "auto" finds the Pluto's USB address (it chan
 FREQ_HZ = 1995e6                 # !! 1990-1995 MHz is licensed (Starlink DTC / T-Mobile downlink).
                                   # Only use it with the Pluto CABLED straight to the HackRF, no
                                   # antennas. Over the air, use an ISM band (e.g. 915e6, 2.44e9).
-PLUTO_ATTEN_DB = -50.0           # Pluto TX power. 0 = max power, more negative = less.
-                                  # CABLED: never go above about -40 -- full power can damage the
-                                  # HackRF's input. -50 + 30 dB gain: no clipping (checked).
+PLUTO_TX_DBM = -56.0             # Pluto average output power (dBm at its TX port).
+                                  # CABLED: never go above about -45 dBm -- full power can damage the
+                                  # HackRF's input. -56 dBm + 30 dB gain: no clipping (checked).
 HACKRF_GAIN_DB = 30.0            # HackRF RX (LNA) gain
 HACKRF_RATE_HZ = 2e6             # +/-100 kHz fits easily; low rate keeps the file small
                                   # (a 25s recording at 7.68 Msps would be ~1.5 GB)
@@ -53,6 +53,8 @@ def main():
     tone_paths = {off: source.make_tone_file(OUT_DIR / ("tone_%+dk" % (off / 1e3)), freq_offset_hz=off,
                                              center_freq_hz=FREQ_HZ)
                   for off in set(HOPS)}
+    atten_db = source.pluto_atten_for(PLUTO_TX_DBM, FREQ_HZ, next(iter(tone_paths.values())))
+    print("Pluto TX %.1f dBm (attenuation %g dB)" % (PLUTO_TX_DBM, atten_db))
     capture_ms = QUIET_MS + len(HOPS) * HOP_MS + TAIL_MS
 
     print("=" * 60)
@@ -63,7 +65,7 @@ def main():
     lead_in_s = capture["lead_in_ms"] / 1000
 
     print("STEP 2: locking the Pluto (kept off-air) during the quiet stretch")
-    source.configure_pluto_tx(pluto_uri, FREQ_HZ, atten_db=PLUTO_ATTEN_DB)
+    source.configure_pluto_tx(pluto_uri, FREQ_HZ, atten_db=atten_db)
 
     print("STEP 3: hopping")
     tx_proc = None

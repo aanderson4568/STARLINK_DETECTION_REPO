@@ -53,6 +53,55 @@ def resolve_pluto_uri(uri):
     return find_pluto_uri() if uri == "auto" else uri
 
 
+# ---- Pluto output power in dBm (average power at the Pluto's TX port, cable included)
+# Same model and calibration as hackathon_signals_cleaned/main.py (same Pluto, same 2^14 sample
+# scaling): the AD936x's typical output at 0 dB attenuation for a full-scale tone (datasheet),
+# plus a correction measured on a FieldFox, plus how far the waveform's RMS sits below full scale
+# (1.0 in a .cf32 file = 2^14 to the Pluto), plus the attenuation setting.
+PLUTO_MAX_DBM = [(325, 7.0), (800, 7.0), (2400, 6.0), (3500, 5.0), (3800, 5.0)]   # (MHz, dBm)
+# (MHz, measured minus asked dB), channel power on a FieldFox. Interpolated between points,
+# nearest point outside them. Add a point by sending at a known dBm and reading channel power.
+PLUTO_CAL_POINTS_DB = [
+    (1992.5, -10.9),   # 2026-10-29: LTE 4.5 MHz channel power (check_pluto_power.py), asked -30.07 / -50.07 /
+                       # -70.07 -> -30.3 / -50.0 / -69.7 dBm (-0.23 / +0.07 / +0.37 dB, mean +0.07)
+    (2950, -11.0),     # 2026-10-29: asked -30 -> -41 dBm, asked -50 -> -61 dBm (BPSK, 300 kHz)
+]
+PLUTO_ATTEN_RANGE_DB = (-89.75, 0.0)   # hardwaregain setting, 0.25 dB steps
+
+
+def pluto_cal_offset_db(freq_hz):
+    """The measured correction (PLUTO_CAL_POINTS_DB) at this frequency."""
+    cal_mhz, cal_db = zip(*sorted(PLUTO_CAL_POINTS_DB))
+    return float(np.interp(freq_hz / 1e6, cal_mhz, cal_db))
+
+
+def pluto_full_scale_dbm(freq_hz):
+    """Output (dBm) of a signal with RMS 1.0 in .cf32 units, at 0 dB attenuation."""
+    mhz, dbm = zip(*PLUTO_MAX_DBM)
+    return float(np.interp(freq_hz / 1e6, mhz, dbm)) + pluto_cal_offset_db(freq_hz)
+
+
+def waveform_level_db(cf32_path):
+    """Average power of a .cf32 file in dB relative to full scale (RMS 1.0)."""
+    x = np.fromfile(cf32_path, dtype=np.complex64)
+    return float(10 * np.log10(np.mean(np.abs(x) ** 2)))
+
+
+def pluto_tx_dbm(freq_hz, atten_db, cf32_path):
+    """Average output power (dBm) when sending `cf32_path` at attenuation `atten_db`."""
+    return pluto_full_scale_dbm(freq_hz) + waveform_level_db(cf32_path) + atten_db
+
+
+def pluto_atten_for(power_dbm, freq_hz, cf32_path):
+    """Attenuation setting (dB, 0 = max) that sends `cf32_path` at `power_dbm` average power."""
+    atten = round((power_dbm - pluto_tx_dbm(freq_hz, 0.0, cf32_path)) * 4) / 4
+    if not PLUTO_ATTEN_RANGE_DB[0] <= atten <= PLUTO_ATTEN_RANGE_DB[1]:
+        lo, hi = (pluto_tx_dbm(freq_hz, a, cf32_path) for a in PLUTO_ATTEN_RANGE_DB)
+        raise ValueError("%.1f dBm is out of range: at %.1f MHz this waveform can go from %.1f to %.1f dBm"
+                         % (power_dbm, freq_hz / 1e6, lo, hi))
+    return atten
+
+
 def configure_pluto_tx(uri, freq_hz, sample_rate_hz=7.68e6, atten_db=-20.0):
     """Tune the Pluto's transmitter to `freq_hz` and let its PLL lock/settle.
 
@@ -70,6 +119,12 @@ def configure_pluto_tx(uri, freq_hz, sample_rate_hz=7.68e6, atten_db=-20.0):
               str(int(min(sample_rate_hz, 20e6))))
     _iio_attr(uri, timeout, "-o", "-c", "ad9361-phy", "voltage0", "hardwaregain", str(float(atten_db)))
     time.sleep(1.5)  # let the PLL fully lock before we call this "ready"
+
+
+def set_pluto_atten(uri, atten_db):
+    """Change the TX attenuation of a Pluto that is already sending (no retune, no glitch)."""
+    _iio_attr(uri, 30000, "-o", "-c", "ad9361-phy", "voltage0", "hardwaregain", str(float(atten_db)))
+    time.sleep(0.5)
 
 
 def start_pluto_tx_stream(cf32_path, uri):
