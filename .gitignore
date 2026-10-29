@@ -8,6 +8,8 @@ __pycache__/
 out/*
 !out/lte_matlab.cf32
 !out/hackrf_cal.json
+!out/hackrf_check_strong.json
+!out/hackrf_check_weak.json
 !out/*.png
 
 # Editor settings

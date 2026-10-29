@@ -1,0 +1,16 @@
+{
+  "offset_db": -8.37,
+  "rx_freq_hz": 1992500000.0,
+  "hackrf_amp": false,
+  "hackrf_lna": 16,
+  "hackrf_vga": 16,
+  "sample_rate_hz": 7680000.0,
+  "reference": "Pluto LTE at -49.97 dBm (FieldFox-checked)",
+  "noise_dbm_hz": -125.7,
+  "checks": {
+    "-49.97": -49.97,
+    "-29.97": -30.3,
+    "-69.97": -70.21
+  },
+  "made": "2026-10-29 15:53:05"
+}
