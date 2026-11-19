@@ -1,0 +1,5 @@
+{
+  "sample_rate_hz": 7680000.0,
+  "center_frequency_hz": 1992500000.0,
+  "n_samples": 7680000
+}

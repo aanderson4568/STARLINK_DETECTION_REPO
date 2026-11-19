@@ -1,0 +1,106 @@
+call hackrf_set_sample_rate(7680000 Hz/7.680 MHz)
+call hackrf_set_hw_sync_mode(0)
+call hackrf_set_freq(1992500000 Hz/1992.500 MHz)
+call hackrf_set_amp_enable(1)
+call hackrf_set_antenna_enable(0)
+samples_to_xfer 691200000/691Mio
+Stop with Ctrl-C
+15.5 MB / 1.013 sec = 15.3 MB/second, average power -27.2 dBfs
+15.2 MB / 0.998 sec = 15.2 MB/second, average power -27.0 dBfs
+15.5 MB / 0.997 sec = 15.5 MB/second, average power -26.9 dBfs
+15.2 MB / 0.999 sec = 15.2 MB/second, average power -26.6 dBfs
+15.5 MB / 1.006 sec = 15.4 MB/second, average power -26.6 dBfs
+15.5 MB / 1.001 sec = 15.5 MB/second, average power -26.3 dBfs
+15.2 MB / 0.998 sec = 15.2 MB/second, average power -26.4 dBfs
+15.5 MB / 1.002 sec = 15.4 MB/second, average power -25.4 dBfs
+15.2 MB / 0.986 sec = 15.4 MB/second, average power -26.3 dBfs
+15.5 MB / 1.005 sec = 15.4 MB/second, average power -23.6 dBfs
+15.2 MB / 1.000 sec = 15.2 MB/second, average power -26.3 dBfs
+15.5 MB / 1.000 sec = 15.5 MB/second, average power -26.1 dBfs
+15.5 MB / 1.006 sec = 15.4 MB/second, average power -26.2 dBfs
+15.2 MB / 0.999 sec = 15.2 MB/second, average power -26.1 dBfs
+15.2 MB / 0.993 sec = 15.3 MB/second, average power -24.4 dBfs
+15.7 MB / 1.010 sec = 15.6 MB/second, average power -25.9 dBfs
+15.2 MB / 0.999 sec = 15.2 MB/second, average power -26.3 dBfs
+15.5 MB / 1.000 sec = 15.5 MB/second, average power -25.9 dBfs
+15.2 MB / 0.992 sec = 15.3 MB/second, average power -26.4 dBfs
+15.2 MB / 0.997 sec = 15.3 MB/second, average power -24.7 dBfs
+15.7 MB / 1.012 sec = 15.5 MB/second, average power -24.6 dBfs
+15.2 MB / 0.999 sec = 15.2 MB/second, average power -26.3 dBfs
+15.2 MB / 0.988 sec = 15.4 MB/second, average power -25.7 dBfs
+15.5 MB / 1.009 sec = 15.3 MB/second, average power -25.4 dBfs
+15.2 MB / 0.996 sec = 15.3 MB/second, average power -26.8 dBfs
+15.5 MB / 1.003 sec = 15.4 MB/second, average power -26.7 dBfs
+15.5 MB / 1.003 sec = 15.4 MB/second, average power -26.4 dBfs
+15.5 MB / 0.999 sec = 15.5 MB/second, average power -26.4 dBfs
+15.2 MB / 0.990 sec = 15.4 MB/second, average power -26.2 dBfs
+15.2 MB / 1.002 sec = 15.2 MB/second, average power -26.6 dBfs
+15.5 MB / 1.004 sec = 15.4 MB/second, average power -25.8 dBfs
+15.5 MB / 1.001 sec = 15.5 MB/second, average power -25.6 dBfs
+15.5 MB / 1.007 sec = 15.4 MB/second, average power -26.4 dBfs
+15.2 MB / 0.994 sec = 15.3 MB/second, average power -25.3 dBfs
+15.2 MB / 0.992 sec = 15.3 MB/second, average power -26.4 dBfs
+15.5 MB / 1.010 sec = 15.3 MB/second, average power -25.9 dBfs
+15.5 MB / 1.003 sec = 15.4 MB/second, average power -26.4 dBfs
+15.2 MB / 0.994 sec = 15.3 MB/second, average power -25.6 dBfs
+15.5 MB / 1.000 sec = 15.5 MB/second, average power -25.7 dBfs
+15.5 MB / 1.000 sec = 15.5 MB/second, average power -26.8 dBfs
+15.2 MB / 1.002 sec = 15.2 MB/second, average power -26.8 dBfs
+15.2 MB / 0.993 sec = 15.3 MB/second, average power -26.7 dBfs
+15.5 MB / 0.999 sec = 15.5 MB/second, average power -25.7 dBfs
+15.5 MB / 1.001 sec = 15.4 MB/second, average power -25.8 dBfs
+15.2 MB / 1.003 sec = 15.2 MB/second, average power -25.7 dBfs
+15.5 MB / 1.002 sec = 15.4 MB/second, average power -25.3 dBfs
+15.2 MB / 0.994 sec = 15.3 MB/second, average power -25.3 dBfs
+15.5 MB / 1.009 sec = 15.3 MB/second, average power -20.7 dBfs
+15.5 MB / 1.001 sec = 15.5 MB/second, average power -23.6 dBfs
+15.2 MB / 0.993 sec = 15.3 MB/second, average power -26.6 dBfs
+15.5 MB / 0.998 sec = 15.5 MB/second, average power -25.5 dBfs
+15.5 MB / 1.012 sec = 15.3 MB/second, average power -25.8 dBfs
+15.2 MB / 0.995 sec = 15.3 MB/second, average power -26.0 dBfs
+15.2 MB / 0.993 sec = 15.3 MB/second, average power -26.4 dBfs
+15.5 MB / 1.007 sec = 15.4 MB/second, average power -26.6 dBfs
+15.5 MB / 0.996 sec = 15.5 MB/second, average power -26.5 dBfs
+15.5 MB / 1.011 sec = 15.3 MB/second, average power -26.3 dBfs
+15.2 MB / 0.994 sec = 15.3 MB/second, average power -25.6 dBfs
+15.5 MB / 1.003 sec = 15.4 MB/second, average power -25.4 dBfs
+15.5 MB / 1.001 sec = 15.5 MB/second, average power -23.8 dBfs
+15.2 MB / 0.988 sec = 15.4 MB/second, average power -24.5 dBfs
+15.5 MB / 1.011 sec = 15.3 MB/second, average power -23.8 dBfs
+15.5 MB / 1.002 sec = 15.4 MB/second, average power -25.3 dBfs
+15.2 MB / 0.991 sec = 15.3 MB/second, average power -26.5 dBfs
+15.2 MB / 1.001 sec = 15.2 MB/second, average power -23.2 dBfs
+15.5 MB / 0.998 sec = 15.5 MB/second, average power -24.1 dBfs
+15.5 MB / 1.006 sec = 15.4 MB/second, average power -23.0 dBfs
+15.2 MB / 1.000 sec = 15.2 MB/second, average power -25.4 dBfs
+15.5 MB / 0.995 sec = 15.5 MB/second, average power -26.5 dBfs
+15.2 MB / 1.000 sec = 15.2 MB/second, average power -26.3 dBfs
+15.5 MB / 1.004 sec = 15.4 MB/second, average power -26.4 dBfs
+15.5 MB / 1.004 sec = 15.4 MB/second, average power -26.2 dBfs
+15.2 MB / 1.001 sec = 15.2 MB/second, average power -26.2 dBfs
+15.2 MB / 0.988 sec = 15.4 MB/second, average power -26.3 dBfs
+15.5 MB / 1.002 sec = 15.4 MB/second, average power -25.7 dBfs
+15.5 MB / 0.997 sec = 15.5 MB/second, average power -22.3 dBfs
+15.2 MB / 1.005 sec = 15.1 MB/second, average power -23.0 dBfs
+15.5 MB / 0.997 sec = 15.5 MB/second, average power -21.4 dBfs
+15.2 MB / 1.001 sec = 15.2 MB/second, average power -19.3 dBfs
+15.5 MB / 1.001 sec = 15.5 MB/second, average power -25.0 dBfs
+15.5 MB / 1.006 sec = 15.4 MB/second, average power -26.1 dBfs
+15.5 MB / 1.002 sec = 15.4 MB/second, average power -25.9 dBfs
+15.2 MB / 0.997 sec = 15.3 MB/second, average power -25.3 dBfs
+15.5 MB / 1.002 sec = 15.4 MB/second, average power -26.3 dBfs
+15.2 MB / 0.997 sec = 15.3 MB/second, average power -26.0 dBfs
+15.5 MB / 1.002 sec = 15.4 MB/second, average power -24.3 dBfs
+15.2 MB / 0.992 sec = 15.3 MB/second, average power -25.7 dBfs
+15.5 MB / 0.999 sec = 15.5 MB/second, average power -26.7 dBfs
+15.2 MB / 1.004 sec = 15.1 MB/second, average power -26.3 dBfs
+15.5 MB / 1.006 sec = 15.4 MB/second, average power -26.0 dBfs
+ 0.3 MB / 0.002 sec = 128.8 MB/second, average power -26.1 dBfs
+
+Exiting...
+Total time: 90.01397 s
+hackrf_stop_rx() done
+hackrf_close() done
+hackrf_exit() done
+fclose() done
+exit

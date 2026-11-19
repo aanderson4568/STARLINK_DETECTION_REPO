@@ -11,11 +11,21 @@ out/*
 !out/hackrf_check_strong.json
 !out/hackrf_check_weak.json
 !out/*.png
+!out/prediction_*.txt
+!out/*.pdf
 
 # Same for the demo folder's recordings (keep its calibration files)
 demo/out/*
 !demo/out/hackrf_check_strong.json
 !demo/out/hackrf_check_weak.json
+
+# Field capture results: keep the small files (settings, logs, scan results),
+# not the .cs8/.cf32 recordings themselves (GitHub rejects files over 100 MB).
+!demo/out/starlink/
+demo/out/starlink/*
+!demo/out/starlink/*.json
+!demo/out/starlink/*.log
+!demo/out/starlink/*_scan.csv
 
 # Editor settings
 .vscode/

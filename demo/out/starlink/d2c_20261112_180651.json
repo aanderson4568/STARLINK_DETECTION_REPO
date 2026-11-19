@@ -1,0 +1,13 @@
+{
+  "format": "cs8 (interleaved int8 I, Q; divide by 128)",
+  "sample_rate_hz": 7680000.0,
+  "center_frequency_hz": 1992500000.0,
+  "start_utc": "2026-11-12T18:06:51.592537+00:00",
+  "hackrf_amp": true,
+  "hackrf_lna": 40,
+  "hackrf_vga": 30,
+  "antenna_power": false,
+  "external_lna": true,
+  "note": "",
+  "duration_s": 90.0
+}

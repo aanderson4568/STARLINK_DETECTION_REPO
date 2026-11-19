@@ -1,0 +1,29 @@
+Prediction made 2026-11-12 18:44:05 UTC (01:44:05 PM EST), before recording.
+Orbit data measured up to 2026-11-10 07:31 UTC (2.5 days old)
+Direct-to-Cell passes over 41.699 N, 86.237 W, 1:43:00 PM (18:43:00 UTC) to 1:51:00 PM (18:51:00 UTC), peak above 25 deg
+Orbits: starlink_latest.tle (637 [DTC] satellites)
+
+STARLINK-11145   peak 56.2 deg ESE at 1:43:00 PM (18:43:00 UTC)
+                 above 10 deg from 1:43:00 PM (ESE) to 1:45:20 PM (SE)   expect eNB 11145
+STARLINK-11245   peak 36.9 deg NNE at 1:43:00 PM (18:43:00 UTC)
+                 above 10 deg from 1:43:00 PM (NNE) to 1:45:00 PM (NE)   expect eNB 11245
+STARLINK-11455   peak 72.7 deg N   at 1:44:00 PM (18:44:00 UTC)
+                 above 10 deg from 1:43:00 PM (W) to 1:46:50 PM (ENE)   expect eNB 11455
+STARLINK-11579   peak 31.1 deg SSE at 1:45:00 PM (18:45:00 UTC)
+                 above 10 deg from 1:43:00 PM (SSW) to 1:47:40 PM (E)   expect eNB 11579
+STARLINK-11148   peak 25.9 deg NNE at 1:45:10 PM (18:45:10 UTC)
+                 above 10 deg from 1:43:00 PM (NNW) to 1:47:40 PM (E)   expect eNB 11148
+STARLINK-11627   peak 69.0 deg S   at 1:45:20 PM (18:45:20 UTC)
+                 above 10 deg from 1:43:00 PM (WSW) to 1:48:20 PM (E)   expect eNB 11627
+STARLINK-11691   peak 64.7 deg N   at 1:47:50 PM (18:47:50 UTC)
+                 above 10 deg from 1:45:00 PM (W) to 1:50:40 PM (E)   expect eNB 11691
+STARLINK-11316   peak 43.1 deg SE  at 1:48:00 PM (18:48:00 UTC)
+                 above 10 deg from 1:45:10 PM (SSW) to 1:50:50 PM (ENE)   expect eNB 11316
+STARLINK-11436   peak 44.4 deg SSW at 1:49:10 PM (18:49:10 UTC)
+                 above 10 deg from 1:46:30 PM (W) to 1:51:00 PM (SE)   expect eNB 11436
+STARLINK-11113   peak 74.6 deg SSW at 1:49:50 PM (18:49:50 UTC)
+                 above 10 deg from 1:46:50 PM (NW) to 1:51:00 PM (SE)   expect eNB 11113
+STARLINK-11616   peak 33.4 deg SSE at 1:50:10 PM (18:50:10 UTC)
+                 above 10 deg from 1:47:30 PM (SW) to 1:51:00 PM (ESE)   expect eNB 11616
+STARLINK-11241   peak 36.7 deg WNW at 1:51:00 PM (18:51:00 UTC)
+                 above 10 deg from 1:48:40 PM (WSW) to 1:51:00 PM (WNW)   expect eNB 11241
