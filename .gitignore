@@ -12,5 +12,10 @@ out/*
 !out/hackrf_check_weak.json
 !out/*.png
 
+# Same for the demo folder's recordings (keep its calibration files)
+demo/out/*
+!demo/out/hackrf_check_strong.json
+!demo/out/hackrf_check_weak.json
+
 # Editor settings
 .vscode/

@@ -5,10 +5,15 @@ Bottom: spectrum   -- frequency across, strength up (averaged over the window sh
 Slider: drag to scroll through the recording. Only the window on screen is analysed,
         so scrolling stays fast.
 
-Run:  python lte_plot.py
+Run:  python lte_plot.py                       plot out/lte_rx.cf32 (the last lte_send.py run)
+      python lte_plot.py out/starlink/<file>.cs8   plot a long field recording (any length:
+                                                   only the part on screen is read from disk)
+      python lte_plot.py <file> 42.5               open at 42.5 s instead of START_S
 """
 
+import datetime as dt
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -18,17 +23,32 @@ from scipy import signal
 
 import hackrf_cal
 
-RX_FILE = "out/lte_rx.cf32"
-START_S = 1.5             # where the slider starts (s) -- LTE switches on at ~1 s
+RX_FILE = sys.argv[1] if len(sys.argv) > 1 else "out/lte_rx.cf32"
+START_S = float(sys.argv[2]) if len(sys.argv) > 2 else 1.5   # where the slider starts (s)
 LENGTH_MS = 20.0          # how much to show at once. 20 ms = 2 LTE frames
 
-# Load into memory and release the file right away, so an open plot window never stops
-# lte_send.py from saving the next recording (Windows locks files that are kept open).
-x = np.fromfile(RX_FILE, dtype=np.complex64)
-meta = json.load(open(RX_FILE.replace(".cf32", ".json")))
+meta = json.loads(Path(RX_FILE).with_suffix(".json").read_text())
 fs, fc = meta["sample_rate_hz"], meta["center_frequency_hz"]
-total_s = len(x) / fs
+if RX_FILE.endswith(".cs8"):
+    # Long field recording (raw 8-bit I/Q from starlink_capture.py): far too big to load,
+    # so read only the piece on screen, straight from disk.
+    raw = np.memmap(RX_FILE, dtype=np.int8, mode="r")
+    total_s = len(raw) / 2 / fs
+
+    def read(i, n):
+        iq = raw[2 * i:2 * (i + n)].astype(np.float32) / 128.0
+        return (iq[0::2] + 1j * iq[1::2]).astype(np.complex64)
+else:
+    # Load into memory and release the file right away, so an open plot window never stops
+    # lte_send.py from saving the next recording (Windows locks files that are kept open).
+    x = np.fromfile(RX_FILE, dtype=np.complex64)
+    total_s = len(x) / fs
+
+    def read(i, n):
+        return x[i:i + n]
+START_S = min(START_S, max(0.0, total_s - LENGTH_MS / 1000))
 n_show = int(LENGTH_MS / 1000 * fs)
+started = dt.datetime.fromisoformat(meta["start_utc"]) if "start_utc" in meta else None
 
 # Real power (dBm) needs a HackRF calibration made at the same frequency and gains as this
 # recording (hackrf_cal.py finds it). Then: dBm = 10*log10(power as a fraction of full
@@ -48,7 +68,7 @@ else:
 def window(start_s):
     """Waterfall + spectrum for LENGTH_MS starting at start_s."""
     i = int(start_s * fs)
-    chunk = np.asarray(x[i:i + n_show])
+    chunk = read(i, n_show)
     # Short, overlapping pieces (128 samples = 0.017 ms, shorter than one 0.067 ms LTE symbol)
     f, t, power = signal.spectrogram(chunk, fs=fs, nperseg=128, noverlap=96, nfft=512,
                                      return_onesided=False)
@@ -83,6 +103,9 @@ ax2.grid(True)
 
 slider = Slider(fig.add_axes([0.12, 0.03, 0.76, 0.03]), "start (s)",
                 0, total_s - LENGTH_MS / 1000, valinit=START_S)
+title = lambda s0: "%s%s" % (Path(RX_FILE).name, "   %s UTC" % (started + dt.timedelta(seconds=s0)).strftime(
+    "%H:%M:%S.%f")[:-3] if started else "")
+fig.suptitle(title(START_S))
 
 
 def update(start_s):
@@ -90,6 +113,7 @@ def update(start_s):
     img.set_data(power_db)
     img.set_extent((t[0], t[-1], f[0], f[-1]))
     line.set_ydata(mean_db(power_db))
+    fig.suptitle(title(start_s))
     fig.canvas.draw_idle()
 
 

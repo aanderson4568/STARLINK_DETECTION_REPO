@@ -1,6 +1,6 @@
 """Send the MATLAB LTE waveform with the Pluto and record it with the HackRF.
 
-Run:  python lte_send.py      (opens the plots from lte_plot.py at the end)
+Run:  python pluto/lte_send.py      (opens the plots from lte_plot.py at the end)
 """
 
 import json
@@ -9,11 +9,14 @@ import sys
 import time
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent   # the main project folder (this file is in pluto/)
+sys.path.insert(0, str(ROOT))                    # so source.py, hackrf_rx.py ... are found there
+
 import hackrf_rx
 import source
 
-LTE_FILE = Path(__file__).parent / "out" / "lte_matlab.cf32"   # made in MATLAB
-RX_FILE = Path(__file__).parent / "out" / "lte_rx"              # recording is saved here (.cf32)
+LTE_FILE = ROOT / "out" / "lte_matlab.cf32"   # made in MATLAB
+RX_FILE = ROOT / "out" / "lte_rx"              # recording is saved here (.cf32)
 
 PLUTO_URI = "auto"             # finds the USB address; or "ip:192.168.2.3" if only the network one shows up.
                                # "auto" finds the USB address instead.
@@ -64,4 +67,4 @@ print("Done. Saved", rx_path)
 # Plot it. lte_plot.py runs as its own program so its window can open
 # (source.py loads helper.py, which switches matplotlib to save-to-file only).
 print("Plotting...")
-subprocess.run([sys.executable, "lte_plot.py"], cwd=Path(__file__).parent)
+subprocess.run([sys.executable, "lte_plot.py"], cwd=ROOT)

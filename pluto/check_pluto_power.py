@@ -11,18 +11,21 @@ Setup:
   2. FieldFox in SA mode: center FREQ_HZ, span 10 MHz, Measure -> Channel Power,
      integration bandwidth 4.5 MHz (the LTE signal is 25 RB x 180 kHz = 4.5 MHz wide),
      averaging on (10 or more) -- the waveform has quiet and busy parts within each 10 ms frame.
-  3. Run:  python check_pluto_power.py
+  3. Run:  python pluto/check_pluto_power.py
 
 One step at a time instead (e.g. driven from another terminal):
-  python check_pluto_power.py start -30   sends LTE at -30 dBm and keeps sending until stopped
-  python check_pluto_power.py level -50   changes the power of the running transmission
-  python check_pluto_power.py off         switches the Pluto off
+  python pluto/check_pluto_power.py start -30   sends LTE at -30 dBm and keeps sending until stopped
+  python pluto/check_pluto_power.py level -50   changes the power of the running transmission
+  python pluto/check_pluto_power.py off         switches the Pluto off
 """
 
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent   # the main project folder (this file is in pluto/)
+sys.path.insert(0, str(ROOT))                    # so source.py, hackrf_rx.py ... are found there
 
 import numpy as np
 
@@ -31,7 +34,7 @@ import source
 # ---------------------------------------------------------------- SETTINGS: edit these
 PLUTO_URI = "auto"
 FREQ_HZ = 1992.5e6                       # CABLE ONLY (licensed band)
-LTE_FILE = Path(__file__).parent / "out" / "lte_matlab.cf32"
+LTE_FILE = ROOT / "out" / "lte_matlab.cf32"
 LEVELS_DBM = [-30.0, -50.0, -70.0]       # powers to check (this waveform: about -106 to -16 dBm here)
 # ---------------------------------------------------------------------------------------
 

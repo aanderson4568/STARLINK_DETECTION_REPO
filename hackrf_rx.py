@@ -23,13 +23,16 @@ from helper import save_iq
 LEAD_IN_MS = 1500.0   # same USB startup transient handling as source.py
 
 
-def start_capture(out_cf32_path, freq_hz, duration_ms, sample_rate_hz=7.68e6, lna=24, vga=20, amp=False):
+def start_capture(out_cf32_path, freq_hz, duration_ms, sample_rate_hz=7.68e6, lna=24, vga=20, amp=False,
+                  antenna_power=False):
+    """antenna_power=True sends 3.3 V up the antenna cable (HackRF bias-tee) for an LNA powered
+    that way. Leave it False unless the LNA is made to take power over the coax."""
     lead_in_n = int(LEAD_IN_MS * 1e-3 * sample_rate_hz)
     duration_n = int(duration_ms * 1e-3 * sample_rate_hz)
     tmp = tempfile.NamedTemporaryFile(suffix=".cs8", delete=False).name
     cmd = ["hackrf_transfer", "-r", tmp, "-f", str(int(freq_hz)), "-s", str(int(sample_rate_hz)),
            "-a", "1" if amp else "0", "-l", str(int(lna) // 8 * 8), "-g", str(int(vga) // 2 * 2),
-           "-n", str(lead_in_n + duration_n)]
+           "-p", "1" if antenna_power else "0", "-n", str(lead_in_n + duration_n)]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return {"proc": proc, "tmp": tmp, "out_path": out_cf32_path, "freq_hz": freq_hz,
             "sample_rate_hz": sample_rate_hz, "lead_in_n": lead_in_n, "duration_n": duration_n,

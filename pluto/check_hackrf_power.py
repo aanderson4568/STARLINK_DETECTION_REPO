@@ -9,14 +9,17 @@ it with the HackRF, and measures channel power over the same 4.5 MHz the FieldFo
   3. the other levels                -> independent checks of that offset (is the HackRF linear?)
 
 Setup: cable from the Pluto's TX port to the HackRF's ANTENNA port (no antennas -- licensed band).
-Run:  python check_hackrf_power.py          (strong-signal gains, -30 / -50 / -70 dBm)
-      python check_hackrf_power.py weak     (lte_send.py's weak-signal gains, -75 / -90 / -105 dBm)
+Run:  python pluto/check_hackrf_power.py          (strong-signal gains, -30 / -50 / -70 dBm)
+      python pluto/check_hackrf_power.py weak     (lte_send.py's weak-signal gains, -75 / -90 / -105 dBm)
 """
 
 import json
 import sys
 import time
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent   # the main project folder (this file is in pluto/)
+sys.path.insert(0, str(ROOT))                    # so source.py, hackrf_rx.py ... are found there
 
 import numpy as np
 
@@ -27,7 +30,7 @@ import source
 PLUTO_URI = "auto"
 PLUTO_IP_URI = "ip:192.168.2.3"          # used to change power mid-stream (the USB one is busy then)
 FREQ_HZ = 1992.5e6                       # CABLE ONLY (licensed band)
-LTE_FILE = Path(__file__).parent / "out" / "lte_matlab.cf32"
+LTE_FILE = ROOT / "out" / "lte_matlab.cf32"
 # Each HackRF gain setting needs its own offset. (amp, LNA, VGA), levels in dBm, level that sets the offset.
 SETUPS = {
     # moderate gain: -30 dBm LTE must not clip (peaks ~11 dB above average)
@@ -35,13 +38,13 @@ SETUPS = {
     # lte_send.py's weak-signal gains: clips above about -70 dBm, the Pluto reaches down to about -106
     "weak": ((True, 40, 30), [-75.0, -90.0, -105.0], -90.0),
 }
-SETUP = "strong"                         # or pass it: python check_hackrf_power.py weak
+SETUP = "strong"                         # or pass it: python pluto/check_hackrf_power.py weak
 SAMPLE_RATE_HZ = 7.68e6
 CHANNEL_HZ = 4.5e6                       # 25 RB x 180 kHz, the FieldFox's integration bandwidth
 RECORD_MS = 1000.0
 # ---------------------------------------------------------------------------------------
 
-OUT_DIR = Path(__file__).parent / "out"
+OUT_DIR = ROOT / "out"
 SETUP = sys.argv[1] if len(sys.argv) > 1 else SETUP
 (HACKRF_AMP, HACKRF_LNA, HACKRF_VGA), LEVELS_DBM, CAL_DBM = SETUPS[SETUP]
 

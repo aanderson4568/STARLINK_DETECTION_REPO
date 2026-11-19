@@ -20,6 +20,7 @@ Run:  python decode.py                       decodes out/lte_rx.cf32 (the HackRF
 
 import json
 import sys
+import datetime
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -677,6 +678,40 @@ def mcs_to_qm_itbs(i_mcs):
     return {29: 2, 30: 4, 31: 6}[i_mcs], None
 
 
+def parse_sib1(data):
+    """Network IDs, tracking area code and cell identity from SIB1 bytes (ASN.1 UPER, TS 36.331).
+
+    Reads only the start of the message: message type, the SIB1 optional-field flags,
+    cellAccessRelatedInfo (csg flag, PLMN list), trackingAreaCode (16 bits) and
+    cellIdentity (28 bits = eNB ID in the upper 20 bits + cell number in the lower 8).
+    Returns None if the bytes are not a SIB1.
+    """
+    bits = "".join(format(b, "08b") for b in data)
+    pos = [0]
+
+    def take(n):
+        v = int(bits[pos[0]:pos[0] + n], 2)
+        pos[0] += n
+        return v
+
+    try:
+        if take(1) != 0 or take(1) != 1:        # BCCH-DL-SCH c1 -> systemInformationBlockType1
+            return None
+        take(3)                                 # p-Max, tdd-Config, nonCriticalExtension present
+        take(1)                                 # csg-Identity present
+        plmns, mcc = [], None
+        for _ in range(take(3) + 1):
+            if take(1):
+                mcc = "".join(str(take(4)) for _ in range(3))
+            mnc = "".join(str(take(4)) for _ in range(3 if take(1) else 2))
+            take(1)                             # cellReservedForOperatorUse
+            plmns.append("%s-%s" % (mcc, mnc))
+        tac, cell_id = take(16), take(28)
+    except ValueError:                          # ran off the end: not a SIB1
+        return None
+    return {"plmns": plmns, "tac": tac, "cell_id": cell_id, "enb": cell_id >> 8, "cell": cell_id & 0xFF}
+
+
 def parse_dci(d):
     """Fields of DCI format 1A or 1 (FDD, 25 RB)."""
     b = d["bits"]
@@ -785,14 +820,19 @@ def main():
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     fs = meta.get("sample_rate_hz", FS)
     # Say exactly which recording this is, so an old file is never mistaken for a new one.
-    made = time.localtime(path.stat().st_mtime)
-    age_min = (time.time() - path.stat().st_mtime) / 60
     print("File      %s" % path.resolve())
-    print("Recorded  %s  (%s ago)" % (time.strftime("%Y-%m-%d %H:%M:%S", made),
-                                    "%.0f s" % (age_min * 60) if age_min < 1 else "%.0f min" % age_min))
+    age_min = 0.0
+    if meta.get("start_utc"):     # field recordings (and slices cut from them) carry the real time
+        t_utc = datetime.datetime.fromisoformat(meta["start_utc"]).astimezone(datetime.timezone.utc)
+        print("Recorded  %s UTC  (from the recording's .json)" % t_utc.strftime("%Y-%m-%d %H:%M:%S.%f")[:-3])
+    else:
+        made = time.localtime(path.stat().st_mtime)
+        age_min = (time.time() - path.stat().st_mtime) / 60
+        print("Recorded  %s  (%s ago)" % (time.strftime("%Y-%m-%d %H:%M:%S", made),
+                                        "%.0f s" % (age_min * 60) if age_min < 1 else "%.0f min" % age_min))
     if meta.get("center_frequency_hz"):
         print("Frequency %.3f MHz" % (meta["center_frequency_hz"] / 1e6))
-    if age_min > 2:
+    if age_min > 2:                # only for bench recordings (lte_send.py), which have no start time
         print("WARNING   this recording is %.0f minutes old -- did lte_send.py finish without an error?" % age_min)
     print()
     if abs(fs - FS) > 1:
@@ -914,7 +954,15 @@ def main():
                     if tb is not None:
                         tbs_bits.append(tb)
                         if d["rnti"] == 0xFFFF:
-                            line += "   SIB1 bytes: " + np.packbits(tb).tobytes().hex()
+                            sib1 = np.packbits(tb).tobytes()
+                            line += "   SIB1 bytes: " + sib1.hex()
+                            f = parse_sib1(sib1)
+                            if f:
+                                line += ("\n       SIB1 fields: network IDs %s | TAC %d | cell identity %d = eNB %d, cell %d"
+                                         % (", ".join(f["plmns"]), f["tac"], f["cell_id"], f["enb"], f["cell"]))
+                                if "310-830" in f["plmns"]:       # T-Mobile (T-Satellite) network ID
+                                    line += ("\n       (Starlink D2C cells: the eNB ID has matched the satellite number,"
+                                             " STARLINK-%d. Check it was overhead.)" % f["enb"])
                 else:
                     line += "    (RV %d: needs earlier transmissions, skipped)" % info["rv"]
             print(line)
@@ -971,7 +1019,7 @@ def main():
         print("  settings            Pluto TX attenuation %g dB, %s" % (-meta["pluto_atten_db"], hackrf))
     if cal:
         off = cal["offset_db"]
-        print("  RSRP                %.1f dBm   (Starlink D2C phones: median about -121 dBm)" % (rsrp_db + off))
+        print("  RSRP                %.1f dBm" % (rsrp_db + off))
         print("  noise               %.1f dBm   -> receiver noise figure about %.0f dB"
               % (noise_db + off, noise_db + off + 174 - 10 * np.log10(15e3)))
         print("  SNR                 %.1f dB" % (rsrp_db - noise_db))

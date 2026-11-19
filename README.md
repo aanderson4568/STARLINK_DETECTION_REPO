@@ -8,20 +8,30 @@ whole chain (record, plot, detect, decode) can be tested before field captures.
 
 ## What's here
 
+**Field recording (receive only):** `demo/` has the three scripts to run outdoors: `starlink_capture.py`
+(record), `starlink_scan.py` (decode every N seconds) and `lte_plot.py` (plot). See `demo/README.md`.
+
+**Transmitting (Pluto, cable only at 1990-1995 MHz):** everything that makes the Pluto transmit is in `pluto/`.
+
 | File | What it does |
 |---|---|
-| `lte_send.py` | Pluto transmits an LTE waveform (from MATLAB); HackRF records it; opens the plot |
+| `starlink_capture.py` | Receive only: one long HackRF recording (.cs8) of the D2C channel |
+| `starlink_scan.py` | Decodes a long recording one slice at a time, logs detections to a CSV, then opens the plot |
+| `starlink_record.py` | Per-slice check used by `starlink_scan.py` (also a short-chunk recording loop) |
+| `pluto/lte_send.py` | Pluto transmits an LTE waveform (from MATLAB); HackRF records it; opens the plot |
+| `pluto/pluto_onoff_test.py` | Cable test of the field pipeline: Pluto off / on / off with a Starlink-like waveform, then scan |
 | `lte_plot.py` | Waterfall + spectrum with a time slider; real dBm when a matching calibration exists |
 | `decode.py` | Single-script LTE decoder: PSS/SSS (cell ID, frequency offset), MIB, CFI, DCI (with RNTI search), PDSCH (turbo decoding, CRC check), plus RSRP and SNR |
-| `check_pluto_power.py` | Sends the LTE waveform at known dBm levels to a FieldFox and compares with its channel power |
-| `check_hackrf_power.py` | Calibrates and checks the HackRF against the Pluto at 3 levels per gain setting (`strong` / `weak`) |
+| `pluto/check_pluto_power.py` | Sends the LTE waveform at known dBm levels to a FieldFox and compares with its channel power |
+| `pluto/check_hackrf_power.py` | Calibrates and checks the HackRF against the Pluto at 3 levels per gain setting (`strong` / `weak`) |
 | `hackrf_cal.py` | Picks the HackRF calibration matching a recording's gains and frequency, for `decode.py` / `lte_plot.py` |
 | `calibrate_hackrf.py` | Calibrates the HackRF against a signal generator (power offset, noise figure) |
 | `check_level.py` | Checks the calibration with a very weak tone (e.g. −121 dBm) |
 | `hackrf_rx.py` | HackRF recording with adjustable RF amp, LNA and VGA gain |
 | `matlab/make_lte_waveform.m` | Generates the LTE test waveform (RMC R.6) in MATLAB's LTE Toolbox |
 | `source.py`, `helper.py` | Pluto/HackRF control and file/plot helpers |
-| `main.py`, `hop_test.py`, `scroll_view.py` | Earlier tone detection and frequency-hop tests |
+| `main.py`, `scroll_view.py` | Earlier tone detection test (Pluto tone, HackRF before/after comparison) |
+| `matlab/d2c_check.m` | Independent check of a field recording with MATLAB LTE Toolbox functions only |
 | `out/lte_matlab.cf32` | The MATLAB LTE waveform used in the tests (5 MHz, 25 RB, cell ID 378) |
 
 Recordings are not included (hundreds of MB each).
@@ -38,7 +48,7 @@ Also needed on PATH: `hackrf_transfer` (HackRF tools) and `iio_attr` / `iio_writ
 ## Running
 
 ```bash
-.venv\Scripts\python.exe lte_send.py      # send, record and plot
+.venv\Scripts\python.exe pluto\lte_send.py   # send, record and plot (cable only)
 .venv\Scripts\python.exe decode.py        # decode the latest recording (out/lte_rx.cf32)
 ```
 
@@ -52,9 +62,9 @@ waveform's own RMS level (the LTE file sits 11.6 dB below full scale). Checked o
 | 1992.5 MHz | −30.07 / −50.07 / −70.07 dBm (LTE, 4.5 MHz) | −30.3 / −50.0 / −69.7 dBm | **−10.9 dB** (errors −0.23 / +0.07 / +0.37 dB) |
 | 2950 MHz | −30 / −50 dBm (BPSK, 300 kHz) | −41 / −61 dBm | **−11 dB** |
 
-To add a point: `python check_pluto_power.py` (or `start` / `level` / `off` one step at a time).
+To add a point: `python pluto/check_pluto_power.py` (or `start` / `level` / `off` one step at a time).
 
-**The HackRF reads the same dBm** (`check_hackrf_power.py`, Pluto cabled to the HackRF, 4.5 MHz channel power with
+**The HackRF reads the same dBm** (`pluto/check_hackrf_power.py`, Pluto cabled to the HackRF, 4.5 MHz channel power with
 the HackRF's own noise subtracted). The middle level sets the offset for that gain setting; the others check it.
 
 | HackRF gains | Pluto sent | HackRF read | Error |
@@ -78,6 +88,9 @@ Receiving real Starlink signals is receive-only.
 ## Results so far
 
 At 1992.5 MHz over cable, the decoder recovered the cell ID and MIB down to −3 dB SNR,
-and the scheduling messages down to 0 dB (Starlink D2C's typical SINR). At Starlink's
-signal strength (≈ −121 dBm RSRP) the HackRF alone reaches only about −7.5 dB SNR, so an
-external low-noise amplifier (LNA) is needed for field captures.
+and the scheduling messages down to 0 dB (Starlink D2C's typical SINR).
+
+On 10 Nov 2026, outdoors on the Notre Dame campus with the HackRF's amp on (LNA 40, VGA 30),
+real Starlink D2C cells were received at about −105 to −110 dBm RSRP with 4–7 dB SNR, and
+SIB1 decoded (eNB IDs 11609 and 11328, matching satellites STARLINK-11609 and STARLINK-11328
+overhead at the time). See `demo/` to repeat it.

@@ -23,7 +23,8 @@ def gains(d):
 def find(meta, out_dir=OUT_DIR):
     """The calibration for a recording's .json metadata. Returns (cal, None), or (None, why not)."""
     cals = []
-    for p in sorted(Path(out_dir).glob("hackrf_c*.json")):
+    # Look next to the recording and in out/ (field recordings live in out/starlink/)
+    for p in sorted({*Path(out_dir).glob("hackrf_c*.json"), *OUT_DIR.glob("hackrf_c*.json")}):
         d = json.loads(p.read_text())
         if "offset_db" in d:                   # skip the recordings' own .json files
             cals.append(d)
