@@ -22,9 +22,13 @@ from helper import save_iq
 # hackrf_transfer/iio_attr/iio_writedev live here on this machine. Add it to PATH so
 # these are found no matter what launched this script (VS Code's Run button doesn't
 # inherit the PATH additions we make in a manually-opened terminal).
-_TOOLS_DIR = r"C:\Users\avala\miniforge3\Library\bin"
-if _TOOLS_DIR not in os.environ.get("PATH", ""):
-    os.environ["PATH"] = _TOOLS_DIR + os.pathsep + os.environ.get("PATH", "")
+# Miniforge installs to ~\miniforge3 or %LOCALAPPDATA%\miniforge3 depending on the machine.
+for _d in (Path.home() / "miniforge3", Path(os.environ.get("LOCALAPPDATA", "")) / "miniforge3"):
+    _TOOLS_DIR = str(_d / "Library" / "bin")
+    if (_d / "Library" / "bin" / "hackrf_transfer.exe").exists():
+        if _TOOLS_DIR not in os.environ.get("PATH", ""):
+            os.environ["PATH"] = _TOOLS_DIR + os.pathsep + os.environ.get("PATH", "")
+        break
 
 
 def make_tone_file(path, freq_offset_hz=100e3, sample_rate_hz=7.68e6, duration_s=0.01, center_freq_hz=0.0):
