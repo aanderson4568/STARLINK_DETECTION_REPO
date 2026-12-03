@@ -1,0 +1,13 @@
+{
+  "format": "cs8 (interleaved int8 I, Q; divide by 128)",
+  "sample_rate_hz": 7680000.0,
+  "center_frequency_hz": 1992500000.0,
+  "start_utc": "2026-12-01T18:27:27.184640+00:00",
+  "hackrf_amp": true,
+  "hackrf_lna": 40,
+  "hackrf_vga": 30,
+  "antenna_power": false,
+  "external_lna": false,
+  "note": "No external LNA. Outdoors, no trees, few clouds. (Corrected by hand after recording; the script always wrote external_lna true.)",
+  "duration_s": 180.0
+}

@@ -1,0 +1,95 @@
+﻿Prediction made 2026-12-01 18:22:45 UTC (01:22:45 PM EST), before recording.
+Orbit data measured up to 2026-12-01 12:53 UTC (0.2 days old)
+Direct-to-Cell passes over 41.699 N, 86.237 W, 1:15:00 PM (18:15:00 UTC) to 1:45:00 PM (18:45:00 UTC), peak above 25 deg
+Orbits: starlink_latest.tle (636 [DTC] satellites)
+
+STARLINK-11199   peak 41.7 deg N   at 1:15:00 PM (18:15:00 UTC)
+                 above 10 deg from 1:15:00 PM (N) to 1:17:20 PM (NE)   expect eNB 11199
+STARLINK-11509   peak 32.2 deg SSE at 1:15:20 PM (18:15:20 UTC)
+                 above 10 deg from 1:15:00 PM (SSE) to 1:17:50 PM (E)   expect eNB 11509
+STARLINK-11551   peak 43.8 deg SSW at 1:15:40 PM (18:15:40 UTC)
+                 above 10 deg from 1:15:00 PM (WSW) to 1:18:20 PM (SE)   expect eNB 11551
+STARLINK-11414   peak 26.0 deg NNE at 1:15:50 PM (18:15:50 UTC)
+                 above 10 deg from 1:15:00 PM (N) to 1:18:20 PM (E)   expect eNB 11414
+STARLINK-11717   peak 65.6 deg N   at 1:17:20 PM (18:17:20 UTC)
+                 above 10 deg from 1:15:00 PM (WNW) to 1:20:20 PM (E)   expect eNB 11717
+STARLINK-11492   peak 38.9 deg SE  at 1:17:40 PM (18:17:40 UTC)
+                 above 10 deg from 1:15:00 PM (SSW) to 1:20:20 PM (ENE)   expect eNB 11492
+STARLINK-11566   peak 69.4 deg N   at 1:19:20 PM (18:19:20 UTC)
+                 above 10 deg from 1:16:30 PM (W) to 1:22:10 PM (ENE)   expect eNB 11566
+STARLINK-11735   peak 66.0 deg N   at 1:20:00 PM (18:20:00 UTC)
+                 above 10 deg from 1:17:10 PM (W) to 1:23:00 PM (E)   expect eNB 11735
+STARLINK-11402   peak 81.5 deg SW  at 1:20:20 PM (18:20:20 UTC)
+                 above 10 deg from 1:17:30 PM (NW) to 1:23:10 PM (SE)   expect eNB 11402
+STARLINK-11417   peak 77.5 deg SSE at 1:21:10 PM (18:21:10 UTC)
+                 above 10 deg from 1:18:20 PM (WSW) to 1:24:00 PM (ENE)   expect eNB 11417
+STARLINK-11158   peak 41.0 deg NNW at 1:21:50 PM (18:21:50 UTC)
+                 above 10 deg from 1:19:00 PM (WSW) to 1:24:40 PM (NE)   expect eNB 11158
+STARLINK-11347   peak 36.4 deg SSE at 1:23:10 PM (18:23:10 UTC)
+                 above 10 deg from 1:20:30 PM (SW) to 1:25:50 PM (E)   expect eNB 11347
+STARLINK-11617   peak 82.3 deg SW  at 1:23:10 PM (18:23:10 UTC)
+                 above 10 deg from 1:20:20 PM (WNW) to 1:26:10 PM (ESE)   expect eNB 11617
+STARLINK-11424   peak 29.2 deg NNE at 1:23:20 PM (18:23:20 UTC)
+                 above 10 deg from 1:20:40 PM (NW) to 1:25:50 PM (E)   expect eNB 11424
+STARLINK-11468   peak 47.2 deg SE  at 1:24:50 PM (18:24:50 UTC)
+                 above 10 deg from 1:22:10 PM (SSW) to 1:27:40 PM (ENE)   expect eNB 11468
+STARLINK-11725   peak 67.6 deg N   at 1:25:30 PM (18:25:30 UTC)
+                 above 10 deg from 1:22:40 PM (W) to 1:28:20 PM (E)   expect eNB 11725
+STARLINK-11622   peak 80.5 deg SSW at 1:26:20 PM (18:26:20 UTC)
+                 above 10 deg from 1:23:30 PM (WNW) to 1:29:10 PM (ESE)   expect eNB 11622
+STARLINK-11567   peak 66.8 deg N   at 1:27:20 PM (18:27:20 UTC)
+                 above 10 deg from 1:24:20 PM (W) to 1:30:10 PM (E)   expect eNB 11567
+STARLINK-11316   peak 61.7 deg SW  at 1:27:40 PM (18:27:40 UTC)
+                 above 10 deg from 1:24:50 PM (WNW) to 1:30:30 PM (SE)   expect eNB 11316
+STARLINK-11543   peak 85.0 deg SW  at 1:28:50 PM (18:28:50 UTC)
+                 above 10 deg from 1:26:00 PM (WSW) to 1:31:50 PM (ENE)   expect eNB 11543
+STARLINK-11139   peak 33.8 deg NW  at 1:29:00 PM (18:29:00 UTC)
+                 above 10 deg from 1:26:20 PM (W) to 1:31:50 PM (NE)   expect eNB 11139
+STARLINK-11531   peak 35.3 deg SSW at 1:29:30 PM (18:29:30 UTC)
+                 above 10 deg from 1:26:50 PM (W) to 1:32:10 PM (SE)   expect eNB 11531
+STARLINK-11395   peak 33.0 deg NE  at 1:30:40 PM (18:30:40 UTC)
+                 above 10 deg from 1:27:50 PM (NW) to 1:33:20 PM (E)   expect eNB 11395
+STARLINK-11418   peak 41.1 deg SSE at 1:31:10 PM (18:31:10 UTC)
+                 above 10 deg from 1:28:30 PM (SW) to 1:34:00 PM (E)   expect eNB 11418
+STARLINK-11602   peak 75.9 deg SW  at 1:31:30 PM (18:31:30 UTC)
+                 above 10 deg from 1:28:40 PM (WNW) to 1:34:30 PM (ESE)   expect eNB 11602
+STARLINK-11481   peak 57.9 deg SE  at 1:32:10 PM (18:32:10 UTC)
+                 above 10 deg from 1:29:20 PM (SW) to 1:35:00 PM (ENE)   expect eNB 11481
+STARLINK-11394   peak 69.3 deg SE  at 1:32:50 PM (18:32:50 UTC)
+                 above 10 deg from 1:30:00 PM (SW) to 1:35:40 PM (ENE)   expect eNB 11394
+STARLINK-11716   peak 69.5 deg N   at 1:33:20 PM (18:33:20 UTC)
+                 above 10 deg from 1:30:30 PM (WNW) to 1:36:20 PM (E)   expect eNB 11716
+STARLINK-11351   peak 50.4 deg SW  at 1:35:00 PM (18:35:00 UTC)
+                 above 10 deg from 1:32:10 PM (WNW) to 1:37:50 PM (SE)   expect eNB 11351
+STARLINK-11565   peak 64.7 deg N   at 1:35:20 PM (18:35:20 UTC)
+                 above 10 deg from 1:32:20 PM (W) to 1:38:10 PM (E)   expect eNB 11565
+STARLINK-11232   peak 29.7 deg NNW at 1:36:30 PM (18:36:30 UTC)
+                 above 10 deg from 1:33:50 PM (W) to 1:39:10 PM (NE)   expect eNB 11232
+STARLINK-11571   peak 86.2 deg NW  at 1:37:00 PM (18:37:00 UTC)
+                 above 10 deg from 1:34:10 PM (WSW) to 1:39:50 PM (ENE)   expect eNB 11571
+STARLINK-11546   peak 31.3 deg SSW at 1:37:30 PM (18:37:30 UTC)
+                 above 10 deg from 1:34:50 PM (W) to 1:40:10 PM (SE)   expect eNB 11546
+STARLINK-11423   peak 38.1 deg NE  at 1:38:10 PM (18:38:10 UTC)
+                 above 10 deg from 1:35:20 PM (NW) to 1:40:50 PM (ESE)   expect eNB 11423
+STARLINK-11406   peak 48.9 deg SSE at 1:39:00 PM (18:39:00 UTC)
+                 above 10 deg from 1:36:20 PM (SW) to 1:41:50 PM (E)   expect eNB 11406
+STARLINK-11476   peak 76.4 deg SSE at 1:39:30 PM (18:39:30 UTC)
+                 above 10 deg from 1:36:40 PM (SW) to 1:42:30 PM (NE)   expect eNB 11476
+STARLINK-11631   peak 69.3 deg SSW at 1:39:30 PM (18:39:30 UTC)
+                 above 10 deg from 1:36:40 PM (W) to 1:42:20 PM (ESE)   expect eNB 11631
+STARLINK-11549   peak 30.0 deg SSW at 1:40:20 PM (18:40:20 UTC)
+                 above 10 deg from 1:37:40 PM (W) to 1:42:50 PM (SE)   expect eNB 11549
+STARLINK-11727   peak 72.8 deg NNE at 1:41:30 PM (18:41:30 UTC)
+                 above 10 deg from 1:38:40 PM (WNW) to 1:44:20 PM (E)   expect eNB 11727
+STARLINK-11301   peak 41.3 deg SW  at 1:42:20 PM (18:42:20 UTC)
+                 above 10 deg from 1:39:30 PM (WNW) to 1:45:00 PM (SSE)   expect eNB 11301
+STARLINK-11457   peak 64.1 deg N   at 1:43:10 PM (18:43:10 UTC)
+                 above 10 deg from 1:40:20 PM (W) to 1:45:00 PM (ENE)   expect eNB 11457
+STARLINK-11234   peak 26.4 deg NNW at 1:43:50 PM (18:43:50 UTC)
+                 above 10 deg from 1:41:20 PM (W) to 1:45:00 PM (N)   expect eNB 11234
+STARLINK-11390   peak 41.6 deg N   at 1:45:00 PM (18:45:00 UTC)
+                 above 10 deg from 1:42:30 PM (NW) to 1:45:00 PM (N)   expect eNB 11390
+STARLINK-11542   peak 76.9 deg WNW at 1:45:00 PM (18:45:00 UTC)
+                 above 10 deg from 1:42:20 PM (W) to 1:45:00 PM (WNW)   expect eNB 11542
+STARLINK-11554   peak 26.3 deg SW  at 1:45:00 PM (18:45:00 UTC)
+                 above 10 deg from 1:43:00 PM (W) to 1:45:00 PM (SW)   expect eNB 11554

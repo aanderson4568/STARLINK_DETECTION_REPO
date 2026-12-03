@@ -1,0 +1,4 @@
+t_s,utc,biggest_sample,power_dbfs,mib_decoded,pci,offset_khz,sss_match,sfn,sib1_crc,enb,tac,plmn
+0.0,2026-12-01T18:21:13.825870+00:00,0.109,-33.3,False,,,,,,,,
+5.0,2026-12-01T18:21:18.825870+00:00,0.102,-33.3,False,,,,,,,,
+10.0,2026-12-01T18:21:23.825870+00:00,0.094,-33.4,False,,,,,,,,
